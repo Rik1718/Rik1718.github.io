@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daniela🌷</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 900px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .controls {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .color-section {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .color-label {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .color-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .color-btn {
+            width: 60px;
+            height: 60px;
+            border: 3px solid transparent;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .color-btn.selected {
+            border-color: #333;
+            transform: scale(1.15);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.3);
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 15px 40px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-draw {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .btn-reset {
+            background: linear-gradient(45deg, #f44336, #e91e63);
+            color: white;
+        }
+
+        .btn-draw:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-reset:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .btn-draw:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .canvas-container {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        #canvas {
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            background: white;
+        }
+
+        .status {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 1.1em;
+            color: #666;
+            min-height: 30px;
+        }
+
+        .speed-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .speed-label {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .speed-control {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .speed-slider {
+            flex: 1;
+            height: 8px;
+            border-radius: 5px;
+            background: linear-gradient(to right, #4CAF50, #FFC107, #FF5722);
+            outline: none;
+            -webkit-appearance: none;
+        }
+
+        .speed-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border: 3px solid #667eea;
+        }
+
+        .speed-slider::-moz-range-thumb {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            background: white;
+            cursor: pointer;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            border: 3px solid #667eea;
+        }
+
+        .speed-value {
+            font-size: 1.2em;
+            font-weight: bold;
+            color: #667eea;
+            min-width: 80px;
+            text-align: center;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+
+            h1 {
+                font-size: 2em;
+            }
+
+            .color-btn {
+                width: 50px;
+                height: 50px;
+            }
+
+            .btn {
+                padding: 12px 30px;
+                font-size: 1em;
+            }
+
+            #canvas {
+                max-width: 100%;
+                height: auto;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 900px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            text-align: center;
+            animation: modalSlideIn 0.5s ease-out;
+        }
+
+        @keyframes modalSlideIn {
+            from {
+                transform: translateY(-50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #764ba2;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.4;
+        }
+
+        .modal-image {
+            max-width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 20px;
+        }
+
+        .modal-close {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal-close:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Para mi futura Doctora favorita🌷</h1>
+        
+        <div class="controls">
+            <div class="color-section">
+                <div class="color-label">Elegir color del tulipán:</div>
+                <div class="color-buttons" id="colorButtons">
+                </div>
+            </div>
+
+            <div class="speed-section">
+                <div class="speed-label">Velocidad de dibujo:</div>
+                <div class="speed-control">
+                    <span>Rápido</span>
+                    <input type="range" min="1" max="10" value="5" class="speed-slider" id="speedSlider" oninput="updateSpeedValue()">
+                    <span>Lento</span>
+                </div>
+                <div class="speed-value" id="speedValue">5 segundos</div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-draw" id="drawBtn" onclick="drawTulips()">🎨 Dibujar</button>
+                <button class="btn btn-reset" id="resetBtn" onclick="resetCanvas()">🔄 Reiniciar</button>
+            </div>
+        </div>
+
+        <div class="canvas-container">
+            <canvas id="canvas" width="800" height="600"></canvas>
+        </div>
+
+        <div class="status" id="status">Selecciona un color y presiona Dibujar</div>
+    </div>
+
+    <div class="modal" id="completionModal">
+        <div class="modal-content">
+            <div class="modal-text">Este era un pequeño detalle que quería hacerte, la verdad llevaba varios días terminando esto en mis tiempos libres, pensé que te ibas hoy, pero resulta que te fuiste el jueves, así que me apuré en terminarlo. Ya sabes, soy ingeniero y me gusta programar así que quería hacerte esto.
+Te quería desear mucho éxito en tu competencia. Se que lo harás increíble porque te has esforzado en los entrenamientos y sé que eres muy talentosa, en serio que cada día te admiro más por la dedicación que le metes a tus estudios, al Taekwondo y al Basquetbol, esta vez no pude ir a verte, pero espero que en las próximas veces que compitas, pueda ir a verte y hacerte un cartel para que veas mi apoyo.
+Se que no hemos hablado mucho estas semanas y no te tienes que preocupar o sentirte mal, te dije y te lo digo de nuevo, yo soy alguien muy paciente y comprensivo, yo ya sabía que esto pasaría, así que no te preocupes, estoy bien y para nada estoy molesto, solo estoy con muchas ganas de volver a hablar contigo y seguir conociéndonos. Otra cosa, si ves que no te mando mensaje, Tik Toks o Reels es porque no quiero molestarte, en este tipo de casos prefiero darte tu espacio.
+Para no hacer largo este mensaje, quiero terminar diciéndote que estoy muy ORGUSOLLO de ti, definitivamente lo que tienes de hermosa lo tienes de talentosa y eres demasiado talentosa así que ya sabrás lo muy hermosa que eres. Mucho éxito en la competencia, espero que cuando termine me cuentes todo lo que paso porque yo estaré encantado de escucharte, espero que te la estes pasando muy bien en Puebla y se que lo harás increíble. TQM🫶🏼💗</div>
+            <img class="modal-image" id="modalImage" alt="Tulipán dibujado">
+            <button class="modal-close" onclick="closeModal()">Cerrar</button>
+        </div>
+    </div>
+
+    <script>
+        // Variables globales
+        let selectedColor = null;
+        let tulipData = null;
+        let isDrawing = false;
+        let drawingSpeed = 5; // Default 5 seconds
+
+        // Colores disponibles
+        const colors = [
+            { name: 'Rojo', value: '#FF1744', rgb: [1, 0.09, 0.27] },
+            { name: 'Rosa', value: '#FF69B4', rgb: [1, 0.41, 0.71] },
+            { name: 'Morado', value: '#9C27B0', rgb: [0.61, 0.15, 0.69] },
+            { name: 'Azul', value: '#2196F3', rgb: [0.13, 0.59, 0.95] },
+            { name: 'Cyan', value: '#00BCD4', rgb: [0, 0.74, 0.83] },
+            { name: 'Verde', value: '#4CAF50', rgb: [0.30, 0.69, 0.31] },
+            { name: 'Amarillo', value: '#FFEB3B', rgb: [1, 0.92, 0.23] },
+            { name: 'Naranja', value: '#FF9800', rgb: [1, 0.60, 0] }
+        ];
+
+        // Canvas setup
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const status = document.getElementById('status');
+
+        // Crear botones de color
+        function createColorButtons() {
+            const container = document.getElementById('colorButtons');
+            colors.forEach((color, index) => {
+                const btn = document.createElement('button');
+                btn.className = 'color-btn';
+                btn.style.backgroundColor = color.value;
+                btn.title = color.name;
+                btn.onclick = () => selectColor(index);
+                container.appendChild(btn);
+            });
+            // Seleccionar el primer color por defecto
+            selectColor(0);
+        }
+
+        // Seleccionar color
+        function selectColor(index) {
+            selectedColor = colors[index];
+            document.querySelectorAll('.color-btn').forEach((btn, i) => {
+                btn.classList.toggle('selected', i === index);
+            });
+            status.textContent = `Color seleccionado: ${selectedColor.name}. Presiona Dibujar para crear tu ramo de tulipanes.`;
+        }
+
+        // Limpiar canvas
+        function clearCanvas() {
+            ctx.fillStyle = 'white';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // Cargar datos JSON
+        async function loadTulipData() {
+            try {
+                const response = await fetch('./assets/data.json');
+                tulipData = await response.json();
+                return true;
+            } catch (error) {
+                status.textContent = 'Error al cargar los datos de tulipanes';
+                console.error(error);
+                return false;
+            }
+        }
+
+        // Dibujar tulipanes
+        async function drawTulips() {
+            if (isDrawing) return;
+            if (!selectedColor) {
+                status.textContent = 'Por favor selecciona un color primero';
+                return;
+            }
+
+            isDrawing = true;
+            document.getElementById('drawBtn').disabled = true;
+
+            // Cargar datos si no están cargados
+            if (!tulipData) {
+                status.textContent = 'Cargando datos...';
+                const loaded = await loadTulipData();
+                if (!loaded) {
+                    isDrawing = false;
+                    document.getElementById('drawBtn').disabled = false;
+                    return;
+                }
+            }
+
+            // Limpiar canvas
+            clearCanvas();
+            status.textContent = 'Dibujando tu ramo de tulipanes...';
+
+            // Dibujar con animación
+            await drawWithAnimation();
+
+            status.textContent = `¡Ramo de tulipanes ${selectedColor.name.toLowerCase()} completado! 🌷`;
+            isDrawing = false;
+            document.getElementById('drawBtn').disabled = false;
+        }
+
+        // Dibujar con animación tipo turtle
+        async function drawWithAnimation() {
+            const coords = tulipData.coordenadas;
+            const originalColors = tulipData.color;
+            
+            const batchSize = 5; // Update every 5 shapes
+            const totalBatches = Math.ceil(coords.length / batchSize);
+            const totalTimeMs = drawingSpeed * 1000;
+            const delayPerBatch = totalTimeMs / totalBatches;
+            
+            // Calcular escala para centrar el dibujo
+            const scale = Math.min(canvas.width, canvas.height) / 800 * 0.8;
+            const offsetX = canvas.width / 2;
+            const offsetY = canvas.height / 2;
+
+            // Función para transformar coordenadas
+            function transform(x, y) {
+                return {
+                    x: offsetX + x * scale,
+                    y: offsetY + y * scale
+                };
+            }
+
+            function isGreen(rgb) {
+                // Un color es verde si el componente verde es dominante
+                return rgb[1] > rgb[0] && rgb[1] > rgb[2] && rgb[1] > 0.3;
+            }
+
+            function isWhiteOrBackground(rgb) {
+                return rgb[0] > 0.85 && rgb[1] > 0.85 && rgb[2] > 0.85;
+            }
+
+            function isBlack(rgb) {
+                return rgb[0] < 0.2 && rgb[1] < 0.2 && rgb[2] < 0.2;
+            }
+
+            function isPetal(rgb) {
+                // Los pétalos son colores rosados/magentas/rojos (no verdes ni blancos ni negros)
+                return !isGreen(rgb) && !isWhiteOrBackground(rgb) && !isBlack(rgb);
+            }
+
+            // Dibujar cada forma con una pequeña pausa para ver el proceso
+            for (let i = 0; i < coords.length; i++) {
+                const shape = coords[i];
+                const originalColor = originalColors[i];
+                
+                if (isWhiteOrBackground(originalColor) || isBlack(originalColor)) {
+                    continue;
+                }
+
+                let color;
+                let shouldDrawOutline = false;
+                
+                if (isGreen(originalColor)) {
+                    color = originalColor;
+                    shouldDrawOutline = true;
+                } else if (isPetal(originalColor)) {
+                    color = selectedColor.rgb;
+                    shouldDrawOutline = true;
+                } else {
+                    color = originalColor;
+                }
+                
+                ctx.fillStyle = `rgb(${Math.floor(color[0] * 255)}, ${Math.floor(color[1] * 255)}, ${Math.floor(color[2] * 255)})`;
+
+                // Comenzar path
+                ctx.beginPath();
+                
+                // Mover al primer punto
+                const firstPoint = transform(shape[0][0], shape[0][1]);
+                ctx.moveTo(firstPoint.x, firstPoint.y);
+
+                // Dibujar líneas a cada punto
+                for (let j = 1; j < shape.length; j++) {
+                    const point = transform(shape[j][0], shape[j][1]);
+                    ctx.lineTo(point.x, point.y);
+                }
+
+                // Cerrar y rellenar
+                ctx.closePath();
+                ctx.fill();
+
+                if (shouldDrawOutline) {
+                    ctx.strokeStyle = '#000000';
+                    ctx.lineWidth = 1.5;
+                    ctx.stroke();
+                    
+                    if (isPetal(originalColor)) {
+                        const centerX = shape.reduce((sum, p) => sum + p[0], 0) / shape.length;
+                        const centerY = shape.reduce((sum, p) => sum + p[1], 0) / shape.length;
+                        const center = transform(centerX, centerY);
+                        
+                        // Crear gradiente radial para el reflejo
+                        const gradient = ctx.createRadialGradient(
+                            center.x, center.y - 10, 0,
+                            center.x, center.y, 30
+                        );
+                        gradient.addColorStop(0, 'rgba(255, 255, 255, 0.4)');
+                        gradient.addColorStop(1, 'rgba(255, 255, 255, 0)');
+                        
+                        ctx.fillStyle = gradient;
+                        ctx.fill();
+                    }
+                }
+
+                if (i % 5 === 0) {
+                    const progress = Math.floor((i / coords.length) * 100);
+                    status.textContent = `Dibujando... ${progress}%`;
+                    await new Promise(resolve => setTimeout(resolve, delayPerBatch));
+                }
+            }
+
+            showCompletionModal();
+        }
+
+        function showCompletionModal() {
+            const modal = document.getElementById('completionModal');
+            const modalImage = document.getElementById('modalImage');
+            
+            // Convert canvas to image
+            modalImage.src = canvas.toDataURL('image/png');
+            
+            // Show modal
+            modal.classList.add('show');
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('completionModal');
+            modal.classList.remove('show');
+        }
+
+        // Actualizar velocidad cuando el slider cambia
+        function updateSpeedValue() {
+            const slider = document.getElementById('speedSlider');
+            drawingSpeed = parseInt(slider.value);
+            document.getElementById('speedValue').textContent = `${drawingSpeed} segundo${drawingSpeed !== 1 ? 's' : ''}`;
+        }
+
+        // Reiniciar canvas
+        function resetCanvas() {
+            if (isDrawing) return;
+            clearCanvas();
+            status.textContent = 'Canvas reiniciado. Selecciona un color y presiona Dibujar.';
+        }
+
+        // Inicializar
+        createColorButtons();
+        clearCanvas();
+        updateSpeedValue();
+    </script>
+</body>
+</html>
